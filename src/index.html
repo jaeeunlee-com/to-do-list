@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* 기본 레이아웃 */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 220px;
+      background: #f0f0f0;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #project-list .project-item {
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #project-list .project-item:hover {
+      background: #ddd;
+    }
+
+    .project-item.active {
+      background: #4285f4;
+      color: white;
+    }
+
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    /* 모달 중앙 정렬 */
+#todo-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 모달 박스 중앙 정렬 + 넓이 증가 */
+#modal-content {
+  background: white;
+  padding: 25px;
+  width: 420px; /* 기존 350 → 넓혀서 안정감 */
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* 모든 내부 요소를 중앙 기준으로 */
+  gap: 15px;
+}
+
+/* 입력창들을 중앙에 딱 맞게 */
+#modal-content input,
+#modal-content textarea {
+  width: 100%;
+  max-width: 360px;   /* 너무 넓어지지 않도록 제한 */
+  margin: 0 auto;
+  display: block;
+  padding: 10px;
+
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+/* 버튼 영역도 중앙 기준으로 깔끔하게 */
+#modal-buttons {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+    #todo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #todo-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #fafafa;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .todo-item:hover {
+      background: #f3f3f3;
+    }
+
+    /* 모달 */
+    #todo-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modal-content {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #modal-content input,
+    #modal-content textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    #modal-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #save-todo {
+      background: #4285f4;
+      color: white;
+    }
+
+    #close-modal {
+      background: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <h3>Projects</h3>
+
+    <div id="project-list"></div>
+
+    <button id="new-project">+ New Project</button>
+  </aside>
+
+  <!-- Main Content -->
+  <div id="main">
+    <div id="todo-header">
+      <h2 id="current-project-name">Todos</h2>
+      <button id="new-todo">+ Add Todo</button>
+    </div>
+
+    <div id="todo-list"></div>
+  </div>
+
+  <!-- Todo Modal -->
+  <div id="todo-modal">
+    <div id="modal-content">
+      <h3>Todo Details</h3>
+
+      <input id="todo-title" type="text" placeholder="Title" />
+      <textarea id="todo-desc" rows="3" placeholder="Description"></textarea>
+      <input id="todo-date" type="date" />
+      <textarea id="todo-notes" rows="2" placeholder="Notes"></textarea>
+
+      <div id="modal-buttons">
+        <button id="close-modal">Cancel</button>
+        <button id="save-todo">Save</button>
+      </div>
+
+      <label>Priority:
+  <select id="todo-priority">
+    <option value="1">High</option>
+    <option value="2">Medium</option>
+    <option value="3">Low</option>
+  </select>
+</label>
+
+    </div>
+  </div>
+
+  <!-- Webpack will inject your bundle automatically -->
+</body>
+</html>
